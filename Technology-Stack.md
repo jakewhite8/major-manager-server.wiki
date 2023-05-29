@@ -25,7 +25,7 @@ exports.uploadPlayerScores = (req, res) => {
     Admin.addPlayersToTournamentTable(addPlayersData, req.params.id, req.body.round,
       (addTournamentErr, addTournamentData) => {
 ```
-# Authentication
+# Authentication and Authorization
 ## [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken)
 * The major-manager-server uses JSON Web Tokens to help with authentication and authorization
 * When a User signs in and their password is confirmed, a token is created which is then sent back to the client. The client then stores this token in their localStorage. In the future, when the client wishes to access information that requires a User to be logged in, the client sends the assigned token to the major-manager-server in lieu of their username and password. To create this token, we use the jsonwebtoken api: ([auth.controller.js](../blob/master/src/controllers/auth.controller.js))
@@ -61,8 +61,6 @@ const verifyToken = (req, res, next) => {
 };
 ```
 * To confirm the validity of the provided token, the jsonwebtoken's `verify` method is passed a token and the secret key
-## Roles
-* User's have roles assigned to them in order to control read and write access throughout the application
 ## [bcrypt](https://www.npmjs.com/package/bcrypt)
 * The bcrypt library is used for all of the major-manager-server's hashing needs. Passwords stored in the database are hashed with bcrypt's `hashSync` function. Two passwords can be compared with bcrypt's `compareSync` function.
 ```js
@@ -75,8 +73,52 @@ const user = new User({
 ```js
 const passwordIsValid = bcrypt.compareSync(req.body.password, data.password);
 ```
+## Roles
+* User's have roles assigned to them in order to control read and write access throughout the application
+* Currently, the two roles a User can be assigned are Admin and User
+* An Admin is able to view the Admin page where one can create Tournaments, add Players and their scores to a Tournament, add a winning team to the League Leaderboard table and reset a User's password
+* Users are able to view the League Leaderboard page, view their Profile page and view the Settings page
 # Data Storage
-## MySQL
+## [MySQL](https://www.mysql.com/)
+* The major-manager-server uses a MySQL database used to store all Tournament, Player, User and Role information
+* MySQL databases are known for being stable, scalable and widely used, making it a safe choice for everything the major-manager-server needs
+* Tables used:
+```
+players
+```
+* Stores a Players first and last name
+```
+players_tournaments
+```
+* Stores a Player's score data for a particular Tournament. The fields in this table are: Player ID, Tournament ID, Player's tier, score and if they made the cut
+```
+roles
+```
+* The roles table holds all the different roles used within the application (User, Admin)
+```
+tournaments
+```
+* The tournaments table holds the information for a Tournament (ID, Name, Start Date, Round)
+```
+user_roles
+```
+* The user_roles table stores each User and what roles they are assigned to
+```
+users_tournaments
+```
+* Each row in the users_tournaments table represents a Tournament that a User has signed up for. It holds a unique ID, Tournament ID and User ID 
+```
+user_tournament_players
+```
+* The user_tournament_players table is used to save what Players are on a particular Team for a given Tournament. The user_tournament_players table has two columns, userTournamentRelationId and playerId. The userTournamentRelationId is a reference to the id of a row from the users_tournaments table. The userTournamentRelationId represents a User's Team for a particular Tournament. Each row of this table signifies what Team a Player belongs to
+```
+user_wins
+```
+* The user_wins table stores the winning User of a Tournament. It stores a Tournament ID and User ID
+```
+users
+```
+* The users table stores a User's id, team name, email and password
 # Development
 ## Mocha + Chai
 ## ESLint
