@@ -11,7 +11,7 @@ app.post(
   adminController.uploadPlayerScores,
 );
 ```
-* The major-manager-server uses (body-parser)[https://www.npmjs.com/package/body-parser], a package used with Express' middleware to parse incoming request. Express with body-parser enables routes, URL parameters and request payloads to be easily defined, read and referenced. The above POST request receives the id of the Tournament that is being updated as a parameter in the request URL via `:id`. This parameter can then be referenced in the `uploadPlayerScores` function by calling `req.params.id`. The above request also receives a JSON object with Players scores. This data can be accessed via a reference to `req.body.playerData` as seen below in the admin controller ([admin.controller.js](../blob/master/src/controllers/admin.controller.js)).
+* The major-manager-server uses [body-parser](https://www.npmjs.com/package/body-parser), a package used with Express' middleware to parse incoming request. Express with body-parser enables routes, URL parameters and request payloads to be easily defined, read and referenced. The above POST request receives the id of the Tournament that is being updated as a parameter in the request URL via `:id`. This parameter can then be referenced in the `uploadPlayerScores` function by calling `req.params.id`. The above request also receives a JSON object with Players scores. This data can be accessed via a reference to `req.body.playerData` as seen below in the admin controller ([admin.controller.js](../blob/master/src/controllers/admin.controller.js)).
 ```js
 exports.uploadPlayerScores = (req, res) => {
   Admin.addPlayersToPlayersTable(req.body.playerData, (addPlayersErr, addPlayersData) => {
@@ -80,7 +80,7 @@ const passwordIsValid = bcrypt.compareSync(req.body.password, data.password);
 * Users are able to view the League Leaderboard page, view their Profile page and view the Settings page
 # Data Storage
 ## [MySQL](https://www.mysql.com/)
-* The major-manager-server uses a MySQL database used to store all Tournament, Player, User and Role information
+* The major-manager-server uses a MySQL database to store all Tournament, Player, User and Role information
 * MySQL databases are known for being stable, scalable and widely used, making it a safe choice for everything the major-manager-server needs
 * Tables used:
 ```
@@ -118,8 +118,24 @@ user_wins
 ```
 users
 ```
-* The users table stores a User's id, team name, email and password
+* The users table stores a User's ID, Team Name, Email and Password
 # Development
-## Mocha + Chai
+## [Mocha](https://mochajs.org/) + [Chai](https://www.chaijs.com/) 
+* The major-manager-server uses Mocha and Chai to run unit tests. Mocha is a JavaScript test framework that runs on Node.js and in the browser. Chai is a library that enables human-readable assertions for validating expected behavior of the server
+*  In the following code block, the `describe` function defines the group of tests within it, AKA a test suite. The `it` function defines an individual test within the test suite. In this example, we use Chai's http module to attempt to view the publicly accessible endpoint at `/api/test/all`. After this attempt is executed, we use Chai's assertion library to examine the server's response. In this case, we expect the status of the response to be 200
+```js
+describe('Protected routes', () => {
+  it('should return public page', (done) => {
+    chai
+      .request(app)
+      .get('/api/test/all')
+      .then((res) => {
+        expect(res).to.have.status(200);
+        done();
+      }).catch((err) => {
+        console.log(err.message);
+      });
+  });
+```
 ## ESLint
 ## Nodemon
