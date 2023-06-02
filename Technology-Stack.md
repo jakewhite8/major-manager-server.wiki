@@ -122,7 +122,7 @@ users
 # Development
 ## [Mocha](https://mochajs.org/) + [Chai](https://www.chaijs.com/) 
 * The major-manager-server uses Mocha and Chai to run unit tests. Mocha is a JavaScript test framework that runs on Node.js and in the browser. Chai is a library that enables human-readable assertions for validating expected behavior of the server
-*  In the following code block, the `describe` function defines the group of tests within it, AKA a test suite. The `it` function defines an individual test within the test suite. In this example, we use Chai's http module to attempt to view the publicly accessible endpoint at `/api/test/all`. After this attempt is executed, we use Chai's assertion library to examine the server's response. In this case, we expect the status of the response to be 200
+*  In the following code block, the `describe` function defines the group of tests within it, AKA a test suite. The `it` function defines an individual test within the test suite. The `describe` and `it` functions are both provided from Mocha. In this example, we use Chai's http module to attempt to view the publicly accessible endpoint at `/api/test/all`. After this attempt is executed, we use Chai's assertion library to examine the server's response. In this case, we expect the status of the response to be 200
 ```js
 describe('Protected routes', () => {
   it('should return public page', (done) => {
