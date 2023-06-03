@@ -137,5 +137,3 @@ describe('Protected routes', () => {
       });
   });
 ```
-## ESLint
-## Nodemon
