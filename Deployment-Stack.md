@@ -5,7 +5,7 @@ This section details the stack used to deploy the Major Manager server
 * Amazon EC2 instances are widely used and therefore well documented. They are known for being reliable, scalable, secure, cost effective and easy to use
 ## [NGINX](https://www.nginx.com/)
 * NGINX is a reverse proxy server used to forward client requests to Express
-* It provides a SSL with the help of [snapd](https://snapcraft.io/docs/installing-snapd) and [certbot](https://certbot.eff.org/)
+* It provides the SSL with the help of [snapd](https://snapcraft.io/docs/installing-snapd) and [certbot](https://certbot.eff.org/)
 * NGINX can be configured to handle caching, load balancing, security, amongst other functionality to help the server handle scaling as the application grows larger
 ## [PM2](https://pm2.keymetrics.io/)
 * PM2 is used to run the Express API in the background of the Amazon EC2 instance
