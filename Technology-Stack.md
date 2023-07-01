@@ -27,7 +27,7 @@ exports.uploadPlayerScores = (req, res) => {
 ```
 # Authentication and Authorization
 ## [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken)
-* The major-manager-server uses JSON Web Tokens to help with authentication and authorization
+* The major-manager-server uses JSON Web Tokens for authentication and authorization
 * When a User signs in and their password is confirmed, a token is created which is then sent back to the client. The client then stores this token in their localStorage. In the future, when the client wishes to access information that requires a User to be logged in, the client sends the assigned token to the major-manager-server in lieu of their username and password. To create this token, we use the jsonwebtoken api: ([auth.controller.js](../blob/master/src/controllers/auth.controller.js))
 ```js
 const jwt = require('jsonwebtoken');
