@@ -16,4 +16,7 @@ This section details the stack used to deploy the Major Manager server
 * The Major Manager server was initially hosted on a Heroku machine which integrated easily with the service provider [ClearDB](https://elements.heroku.com/addons/cleardb) to host our MySQL database. After migrating to an AWS instance, we elected to keep using ClearDB
 * ClearDB was very easy to set up and has been very reliable
 # DNS
-* 
+## [Amazon Route 53](https://aws.amazon.com/route53/)
+* The Major Manager Server uses Route 53 as it's Domain Name System service
+* Route 53 is a proven service known for being highly scalable and reliable
+* Route 53 was used to register the domain server.highstakesgolfpools.com used by the Major Manager Server
