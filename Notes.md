@@ -1,4 +1,4 @@
-Troubles faced
+# Troubles faced
 - I should have integrated the linter into the commit chain. I was not disciplined in running the linter resulting in more time spent refactoring and testing code.
 - Getting features to work correctly that relied on time proved to be a road block. For example, a server call requesting Tournaments that have not started yet, would return different results depending on if the call was made on my local environment or a production environment. Syncing time between the database server and the express server was something that took time to do correctly. A Now() or a current_time() reference in the UI vs the server (local or production env.) vs the database server, was not consistent and needed to be configured correctly
 - Figuring out how to best handle the issue of lost or forgotten passwords was a road block. Configuring a means of emailing a User in order to reset their password was not something I thought appropriate for the context of this project.
